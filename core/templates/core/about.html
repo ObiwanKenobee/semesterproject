@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+{% block title %}About MAJI{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-droplet-fill text-green me-2"></i>About MAJI</h1>
+  </div>
+</div>
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card p-4 mb-4">
+        <h3 class="mb-3">Our Mission</h3>
+        <p>MAJI is a community water infrastructure stewardship platform designed to connect observations, evidence, people, decisions, and action — so that essential community water infrastructure can be maintained more reliably.</p>
+        <p class="mb-0">The name <strong>MAJI</strong> means <em>water</em> in Swahili, reflecting our roots in East African communities where reliable water access is a daily necessity and a shared responsibility.</p>
+      </div>
+      <div class="card p-4 mb-4">
+        <h3 class="mb-3">The Problem We Solve</h3>
+        <p>Communities depend on water infrastructure — boreholes, wells, public taps, and water kiosks — but often lack a centralized system for:</p>
+        <ul>
+          <li>Reporting breakdowns and service disruptions</li>
+          <li>Monitoring water-point availability and condition</li>
+          <li>Coordinating repairs between managers and technicians</li>
+          <li>Maintaining reliable service records and inspection histories</li>
+        </ul>
+        <p class="mb-0">MAJI provides a shared digital workspace that bridges these gaps.</p>
+      </div>
+      <div class="card p-4">
+        <h3 class="mb-3">Our Philosophy</h3>
+        <div class="d-flex flex-wrap gap-2">
+          {% for step in "Observe,Report,Understand,Coordinate,Restore,Verify"|split:"," %}
+          <span class="badge-status status-operational px-3 py-2" style="font-size:.85rem;">{{ step }}</span>
+          {% endfor %}
+        </div>
+        <p class="mt-3 mb-0">Every water-point problem follows this path — from the moment a community member notices something wrong, to the moment the water flows again and the record is closed.</p>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="sidebar mb-4">
+        <div class="sidebar-title">Platform Highlights</div>
+        <ul class="list-unstyled mb-0">
+          <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-green me-2"></i>Role-based access control</li>
+          <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-green me-2"></i>End-to-end repair workflow</li>
+          <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-green me-2"></i>Inspection record keeping</li>
+          <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-green me-2"></i>Photo evidence support</li>
+          <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-green me-2"></i>Activity audit trail</li>
+          <li class="py-2"><i class="bi bi-check-circle-fill text-green me-2"></i>Dashboard analytics</li>
+        </ul>
+      </div>
+      <div class="sidebar">
+        <div class="sidebar-title">Technology</div>
+        <ul class="list-unstyled mb-0 small text-muted">
+          <li class="py-1"><i class="bi bi-code-slash me-2"></i>Python / Django</li>
+          <li class="py-1"><i class="bi bi-bootstrap me-2"></i>Bootstrap 5</li>
+          <li class="py-1"><i class="bi bi-bar-chart me-2"></i>Chart.js</li>
+          <li class="py-1"><i class="bi bi-database me-2"></i>SQLite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

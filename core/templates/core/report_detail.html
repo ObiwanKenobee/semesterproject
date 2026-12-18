@@ -1,0 +1,126 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ report.reference }} — MAJI{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'report_list' %}">Reports</a></li>
+        <li class="breadcrumb-item active">{{ report.reference }}</li>
+      </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mt-1">
+      <div>
+        <h1><code>{{ report.reference }}</code></h1>
+        <div class="d-flex gap-2 flex-wrap">
+          <span class="badge-status status-{{ report.status }}">{{ report.get_status_display }}</span>
+          <span class="type-badge">{{ report.get_category_display }}</span>
+        </div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        {% if request.user.role in 'admin,manager' and report.status not in 'closed,rejected' %}
+        <a href="{% url 'report_review' report.pk %}" class="btn btn-outline-primary">
+          <i class="bi bi-pencil me-1"></i>Review
+        </a>
+        {% if report.status == 'verified' and not task %}
+        <a href="{% url 'task_assign' report.pk %}" class="btn btn-primary">
+          <i class="bi bi-person-plus me-1"></i>Assign Technician
+        </a>
+        {% endif %}
+        {% endif %}
+        {% if task and request.user.role in 'admin,manager' and task.status == 'awaiting_verification' %}
+        <a href="{% url 'task_verify' task.pk %}" class="btn btn-gold">
+          <i class="bi bi-patch-check me-1"></i>Verify Repair
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="sidebar mb-4">
+        <div class="sidebar-title">Report Details</div>
+        <dl class="mb-0">
+          <dt class="small text-muted">Water Point</dt>
+          <dd><a href="{% url 'waterpoint_detail' report.water_point.pk %}">{{ report.water_point.name }}</a></dd>
+          <dt class="small text-muted">Community</dt>
+          <dd>{{ report.water_point.community.name }}</dd>
+          <dt class="small text-muted">Reporter</dt>
+          <dd>{{ report.reporter.get_full_name|default:report.reporter.username }}</dd>
+          <dt class="small text-muted">Submitted</dt>
+          <dd>{{ report.submitted_at|date:"d M Y, H:i" }}</dd>
+          <dt class="small text-muted">Last Updated</dt>
+          <dd>{{ report.updated_at|date:"d M Y, H:i" }}</dd>
+        </dl>
+      </div>
+
+      {% if task %}
+      <div class="sidebar">
+        <div class="sidebar-title">Assigned Task</div>
+        <dl class="mb-0">
+          <dt class="small text-muted">Technician</dt>
+          <dd>{{ task.assigned_to.get_full_name }}</dd>
+          <dt class="small text-muted">Priority</dt>
+          <dd><span class="badge-status priority-{{ task.priority }}">{{ task.get_priority_display }}</span></dd>
+          <dt class="small text-muted">Task Status</dt>
+          <dd><span class="badge-status status-{{ task.status }}">{{ task.get_status_display }}</span></dd>
+          <dt class="small text-muted">Assigned</dt>
+          <dd>{{ task.assigned_at|date:"d M Y" }}</dd>
+        </dl>
+        <div class="mt-3">
+          <a href="{% url 'task_detail' task.pk %}" class="btn btn-sm btn-outline-primary w-100">View Task</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card mb-4">
+        <div class="card-header">Problem Description</div>
+        <div class="card-body">
+          <p class="mb-0">{{ report.description }}</p>
+        </div>
+      </div>
+
+      {% if report.photo %}
+      <div class="card mb-4">
+        <div class="card-header">Supporting Photo</div>
+        <div class="card-body p-2">
+          <img src="{{ report.photo.url }}" class="img-fluid rounded" alt="Report photo" style="max-height:400px;width:100%;object-fit:cover;">
+        </div>
+      </div>
+      {% endif %}
+
+      {% if report.manager_notes %}
+      <div class="card mb-4">
+        <div class="card-header">Manager Notes</div>
+        <div class="card-body">
+          <p class="mb-0">{{ report.manager_notes }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if task and task.resolution_notes %}
+      <div class="card mb-4">
+        <div class="card-header">Resolution Notes</div>
+        <div class="card-body">
+          <p class="mb-0">{{ task.resolution_notes }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if task and task.completion_photo %}
+      <div class="card">
+        <div class="card-header">Completion Evidence</div>
+        <div class="card-body p-2">
+          <img src="{{ task.completion_photo.url }}" class="img-fluid rounded" alt="Completion photo" style="max-height:400px;width:100%;object-fit:cover;">
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

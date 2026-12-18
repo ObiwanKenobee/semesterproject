@@ -1,0 +1,87 @@
+{% extends 'core/base.html' %}
+{% block title %}Reports — MAJI{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <h1><i class="bi bi-flag text-green me-2"></i>Maintenance Reports</h1>
+      <a href="{% url 'report_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Submit Report
+      </a>
+    </div>
+  </div>
+</div>
+<div class="container pb-5">
+  <div class="filter-bar">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <input type="text" name="q" class="form-control" placeholder="Search reference or description…" value="{{ filters.q }}">
+      </div>
+      <div class="col-md-3">
+        <select name="status" class="form-select">
+          <option value="">All Statuses</option>
+          {% for val, label in status_choices %}
+          <option value="{{ val }}" {% if filters.status == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select name="category" class="form-select">
+          <option value="">All Categories</option>
+          {% for val, label in category_choices %}
+          <option value="{{ val }}" {% if filters.category == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-fill">Filter</button>
+        <a href="{% url 'report_list' %}" class="btn btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
+
+  {% if reports %}
+  <div class="table-maji">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Water Point</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Reporter</th>
+          <th>Submitted</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td><code>{{ r.reference }}</code></td>
+          <td><a href="{% url 'waterpoint_detail' r.water_point.pk %}">{{ r.water_point.name }}</a></td>
+          <td class="small">{{ r.get_category_display }}</td>
+          <td><span class="badge-status status-{{ r.status }}">{{ r.get_status_display }}</span></td>
+          <td class="small">{{ r.reporter.get_full_name|default:r.reporter.username }}</td>
+          <td class="small text-muted">{{ r.submitted_at|date:"d M Y" }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{% url 'report_detail' r.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+              {% if request.user.role in 'admin,manager' and r.status not in 'closed,rejected' %}
+              <a href="{% url 'report_review' r.pk %}" class="btn btn-sm btn-outline-primary">Review</a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon"><i class="bi bi-flag"></i></div>
+    <h5>No reports found</h5>
+    <a href="{% url 'report_create' %}" class="btn btn-primary mt-2">Submit First Report</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

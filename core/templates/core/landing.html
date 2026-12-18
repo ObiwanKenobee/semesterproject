@@ -1,0 +1,137 @@
+{% extends 'core/base.html' %}
+{% block title %}MAJI — Every Drop Deserves Stewardship{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="mb-3">
+          <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:.3rem .9rem;font-size:.8rem;font-weight:600;letter-spacing:.5px;">
+            COMMUNITY WATER STEWARDSHIP
+          </span>
+        </div>
+        <h1 class="mb-3">Keeping Water<br>Flowing for Everyone</h1>
+        <p class="tagline mb-4">
+          MAJI connects communities, managers, and technicians to monitor water infrastructure,
+          report problems, and coordinate repairs — so essential services stay reliable.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'register' %}" class="btn btn-lg" style="background:var(--white);color:var(--green);font-weight:600;">
+            <i class="bi bi-person-plus me-2"></i>Get Started
+          </a>
+          <a href="{% url 'water_directory' %}" class="btn btn-lg btn-outline-light">
+            <i class="bi bi-geo-alt me-2"></i>View Directory
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-5 mt-lg-0">
+        <div class="row g-3">
+          <div class="col-4">
+            <div class="hero-stat">
+              <div class="value">{{ stats.communities }}</div>
+              <div class="label">Communities</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="hero-stat">
+              <div class="value">{{ stats.water_points }}</div>
+              <div class="label">Water Points</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="hero-stat">
+              <div class="value">{{ stats.resolved }}</div>
+              <div class="label">Resolved</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workflow -->
+<section class="py-5" style="background:var(--earth-1)">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="mb-2">How MAJI Works</h2>
+      <p class="text-muted">A clear path from observation to restoration</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        {% for step in "Observe,Report,Understand,Coordinate,Restore,Verify"|split:"," %}
+        <div class="workflow-step">
+          <div class="step-num">{{ forloop.counter }}</div>
+          <div>
+            <strong>{{ step }}</strong>
+            {% if forloop.counter == 1 %}<p class="text-muted mb-0 small">Community members notice a problem with a water point.</p>
+            {% elif forloop.counter == 2 %}<p class="text-muted mb-0 small">A resident submits a detailed report with description and photo.</p>
+            {% elif forloop.counter == 3 %}<p class="text-muted mb-0 small">The water-point manager reviews and verifies the reported issue.</p>
+            {% elif forloop.counter == 4 %}<p class="text-muted mb-0 small">A maintenance technician is assigned with clear instructions.</p>
+            {% elif forloop.counter == 5 %}<p class="text-muted mb-0 small">The technician completes the repair and submits evidence.</p>
+            {% elif forloop.counter == 6 %}<p class="text-muted mb-0 small">The manager verifies the fix and marks the water point operational.</p>
+            {% endif %}
+          </div>
+        </div>
+        {% if not forloop.last %}<hr class="section-divider my-1">{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="mb-2">Built for Every Stakeholder</h2>
+      <p class="text-muted">Role-based access ensures everyone sees what they need</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-people text-green"></i></div>
+          <h5>Residents</h5>
+          <p class="text-muted small mb-0">Browse water points, submit problem reports, and track resolution progress.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-person-badge text-green"></i></div>
+          <h5>Managers</h5>
+          <p class="text-muted small mb-0">Review reports, assign technicians, record inspections, and verify repairs.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-tools text-green"></i></div>
+          <h5>Technicians</h5>
+          <p class="text-muted small mb-0">Access assigned tasks, update progress, and submit completion evidence.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-shield-check text-green"></i></div>
+          <h5>Administrators</h5>
+          <p class="text-muted small mb-0">Manage users, communities, infrastructure, and monitor system activity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5" style="background:var(--green-dark);color:var(--white)">
+  <div class="container text-center">
+    <h2 style="color:var(--white)" class="mb-3">Ready to Steward Your Community's Water?</h2>
+    <p style="opacity:.85" class="mb-4">Join MAJI and help keep essential water infrastructure reliable for everyone.</p>
+    <a href="{% url 'register' %}" class="btn btn-lg me-3" style="background:var(--green-light);color:var(--white);font-weight:600;">
+      Create an Account
+    </a>
+    <a href="{% url 'login' %}" class="btn btn-lg btn-outline-light">Sign In</a>
+  </div>
+</section>
+
+{% endblock %}
